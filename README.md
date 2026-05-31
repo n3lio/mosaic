@@ -118,16 +118,16 @@ You'll get a menu:
 
 Country / industry are asked once per session and reused as **disambiguation
 anchors** — combined with an optional domain you can paste in, the search
-quality jumps from "guesses what `Krys` means" to "knows it's `krys-group.com`,
-the French optician." See *Gotchas* below for why this matters.
+quality jumps from "guesses what an ambiguous acronym means" to "knows it's
+`acme.com`, the French retailer." See *Gotchas* below for why this matters.
 
 ### Or run a single mode directly
 
 ```bash
-python 05_market_intel.py snapshot  "Krys Group"
-python 05_market_intel.py benchmark "Krys Group"
-python 05_market_intel.py trends    "French optical retail"
-python 05_market_intel.py pitch     "Krys Group" --sector "French optical retail"
+python 05_market_intel.py snapshot  "Acme Retail"
+python 05_market_intel.py benchmark "Acme Retail"
+python 05_market_intel.py trends    "consumer electronics"
+python 05_market_intel.py pitch     "Acme Retail" --sector "consumer electronics"
 ```
 
 The Apple Notes step prompts macOS for Notes access the first time — grant
@@ -157,9 +157,9 @@ abort instead of burning through your credit.
 - **Entity disambiguation.** Free-text company names trick web search hard.
   `mosaic` runs a cheap pre-flight Perplexity call (~$0.0005) that resolves
   the entity, returns canonical name + domain + country + industry, and
-  *aborts* the run if it disagrees with what the user typed (e.g. you said
-  "DBI in lingerie", Perplexity matched "DBI in telecom"). Save tokens, save
-  the wrong analysis.
+  *aborts* the run if it disagrees with what the user typed (e.g. user says
+  "in lingerie", Perplexity matches a homonym in telecom). Save tokens,
+  save the wrong analysis.
 - **Bin-shim stdio crash.** `npx -y @noahshrader/mcp-apple-notes` and the
   globally installed `mcp-apple-notes` shim both fail to maintain a stable
   stdio connection from `MCPServerStdio`. Workaround: invoke `node` with

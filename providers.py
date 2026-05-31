@@ -142,7 +142,7 @@ def build_company_anchor(
     resolution at near-zero token cost (~10 extra tokens).
 
     Returns a string like:
-        "the company 'Krys Group' — website: krys-group.com — based in France
+        "the company 'Acme Retail' — website: acme.com — based in France
          — in the optical retail sector"
     """
     parts = [f"the company '{name}'"]

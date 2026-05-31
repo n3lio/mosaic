@@ -90,7 +90,7 @@ async def _meeting_prep() -> str:
     # Don't exec_module — we don't want its __main__ to run; we just need its tools/agents.
     # Easier: ask user for the prompt and run a fresh tiny agent loop.
 
-    person_or_company = Prompt.ask("[cyan]Who/what are you meeting[/]", default="Sophie Martin from Krys Group")
+    person_or_company = Prompt.ask("[cyan]Who/what are you meeting[/]", default="Jamie Doe from Acme Retail")
     query = f"I have a meeting tomorrow with {person_or_company}. Prep me."
 
     apple_notes_mcp = MCPServerStdio(
@@ -142,11 +142,11 @@ def _run_intel_mode(mode: str) -> str:
     anchors = {"country": SESSION.country, "industry": SESSION.industry}
 
     if mode == "snapshot":
-        target = Prompt.ask("[cyan]Company[/]", default="Krys Group")
-        domain = Prompt.ask("[cyan]Domain (optional, e.g. krys-group.com)[/]", default="").strip() or None
+        target = Prompt.ask("[cyan]Company[/]")
+        domain = Prompt.ask("[cyan]Domain (optional, e.g. acme.com)[/]", default="").strip() or None
         out = mi.snapshot(target, budget, domain=domain, **anchors)
     elif mode == "benchmark":
-        target = Prompt.ask("[cyan]Target company[/]", default="Krys Group")
+        target = Prompt.ask("[cyan]Target company[/]")
         domain = Prompt.ask("[cyan]Domain (optional)[/]", default="").strip() or None
         n = int(Prompt.ask("[cyan]Number of competitors[/]", default="3"))
         out = mi.benchmark(target, budget, n_competitors=n, domain=domain, **anchors)
@@ -154,15 +154,15 @@ def _run_intel_mode(mode: str) -> str:
         # Trends prefers an explicit sector — default to session industry
         sector = Prompt.ask(
             "[cyan]Sector[/]",
-            default=SESSION.industry or "French optical retail",
+            default=SESSION.industry or "",
         )
         out = mi.trends(sector, budget)
     elif mode == "pitch":
-        target = Prompt.ask("[cyan]Company[/]", default="Krys Group")
+        target = Prompt.ask("[cyan]Company[/]")
         domain = Prompt.ask("[cyan]Domain (optional)[/]", default="").strip() or None
         sector = Prompt.ask(
             "[cyan]Sector[/]",
-            default=SESSION.industry or "French optical retail",
+            default=SESSION.industry or "",
         )
         out = mi.pitch(target, sector, budget, domain=domain, **anchors)
     else:

@@ -246,7 +246,7 @@ def benchmark(
     console.rule(f"[bold cyan]BENCHMARK — {target} vs competitors")
 
     # Pre-flight: resolve target before fanning out to competitors (we don't want
-    # to enrich Nokia/Huawei/ZTE because we mistakenly anchored on a telecom DBI)
+    # to enrich the wrong list of competitors if the target was a homonym)
     resolved = resolve_entity(target, budget, domain=domain, country=country, industry=industry)
     if not confirm_entity_or_abort(target, country, industry, resolved):
         return "Aborted: target entity mismatch (see warning above)."

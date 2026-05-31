@@ -35,10 +35,10 @@ def search_linkedin_profile(person_name: str) -> dict:
     """
     return {
         "name": person_name,
-        "headline": "Chief Marketing Officer @ Krys Group",
+        "headline": "Chief Marketing Officer @ Acme Retail",
         "location": "Paris, France",
         "tenure_in_role": "2.5 years",
-        "previous_roles": ["VP Marketing @ L'Oréal", "Brand Director @ Sephora"],
+        "previous_roles": ["VP Marketing @ Globex", "Brand Director @ Initech"],
         "recent_posts": [
             "Excited about our latest in-store experience pilot",
             "Why omnichannel retail is no longer optional",
@@ -71,8 +71,8 @@ def search_meeting_notes(query: str) -> list[dict]:
         query: A person name, company name, or topic.
     """
     return [
-        {"date": "2026-05-15", "title": f"Workshop with {query} — Agentforce demo", "key_points": [
-            "Discussed retail use cases for agentic AI",
+        {"date": "2026-05-15", "title": f"Workshop with {query} — platform demo", "key_points": [
+            "Discussed retail use cases for the new feature set",
             "Concerns raised about data privacy & on-prem deployment",
             "Next step: technical deep-dive in 2 weeks",
         ]},
@@ -95,7 +95,7 @@ def search_recent_emails(person_or_company: str, days: int = 14) -> list[dict]:
         {"date": "2026-05-28", "from": person_or_company, "subject": "Re: Pricing proposal — questions",
          "excerpt": "Thanks for the detailed proposal. Can we revisit the support package?"},
         {"date": "2026-05-22", "from": "you", "to": person_or_company, "subject": "Pricing proposal v2",
-         "excerpt": "Please find attached our updated pricing for the Agentforce rollout..."},
+         "excerpt": "Please find attached our updated pricing for the planned rollout..."},
     ]
 
 
@@ -156,7 +156,7 @@ agent = Agent(
 # === Run ========================================================
 
 queries = [
-    "I have a meeting tomorrow with Sophie Martin from Krys Group. Prep me.",
+    "I have a meeting tomorrow with Jamie Doe from Acme Retail. Prep me.",
 ]
 
 for q in queries:
