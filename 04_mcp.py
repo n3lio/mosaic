@@ -23,6 +23,7 @@ import asyncio
 import random
 from agents import Agent, Runner, function_tool
 from agents.mcp import MCPServerStdio
+from mcp_servers import apple_notes_stdio_params
 
 
 # ============================================================
@@ -99,17 +100,15 @@ def search_recent_slack_messages(query: str) -> list[dict]:
 # ============================================================
 
 async def main():
-    # Real MCP server connection: Apple Notes (community implementation)
-    # Run as a subprocess; the SDK communicates via stdio.
+    # Real MCP server connection: Apple Notes (community implementation).
+    # `apple_notes_stdio_params()` resolves the install path dynamically — see
+    # mcp_servers.py for the resolution order (env override → npm global root).
     # Note: invoking the bin shim (`mcp-apple-notes`) directly fails on stdio
-    # under stdin pipes — npm wrapper closes streams unexpectedly.
-    # Workaround: call `node` with the full path to the dist entry.
+    # under stdin pipes — npm wrapper closes streams unexpectedly. We always
+    # invoke `node` with the dist entry instead.
     apple_notes_mcp = MCPServerStdio(
         name="Apple Notes",
-        params={
-            "command": "node",
-            "args": ["/opt/homebrew/lib/node_modules/@noahshrader/mcp-apple-notes/dist/index.js"],
-        },
+        params=apple_notes_stdio_params(),
         cache_tools_list=True,
         client_session_timeout_seconds=30,  # Apple Notes scans can take time on large libraries
     )

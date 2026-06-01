@@ -80,25 +80,16 @@ class UseCase:
 
 async def _meeting_prep() -> str:
     """Wraps step 04_mcp logic for interactive use."""
-    from agents import Agent, Runner, function_tool
+    from agents import Agent, Runner
     from agents.mcp import MCPServerStdio
-    import importlib.util
-
-    # Re-import the file by path so we reuse its mocks
-    spec = importlib.util.spec_from_file_location("mcp_mod", "04_mcp.py")
-    mcp_mod = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
-    # Don't exec_module — we don't want its __main__ to run; we just need its tools/agents.
-    # Easier: ask user for the prompt and run a fresh tiny agent loop.
+    from mcp_servers import apple_notes_stdio_params
 
     person_or_company = Prompt.ask("[cyan]Who/what are you meeting[/]", default="Jamie Doe from Acme Retail")
     query = f"I have a meeting tomorrow with {person_or_company}. Prep me."
 
     apple_notes_mcp = MCPServerStdio(
         name="Apple Notes",
-        params={
-            "command": "node",
-            "args": ["/opt/homebrew/lib/node_modules/@noahshrader/mcp-apple-notes/dist/index.js"],
-        },
+        params=apple_notes_stdio_params(),
         cache_tools_list=True,
         client_session_timeout_seconds=30,
     )
